@@ -26,4 +26,4 @@ To perform this function in Tethys, two steps required:
  * _UseDemeter = 1  # Default is 0, if use data of irrigated area for each type of crop from Demeter, = 1_
  * _DemeterOutputFolder = ./Demeter_Tethys/test_run_ssp1-rcp6p0  # Folder contains Demeter outputs in the fraction of a 0.5 degree grid cell_
    
-   Tethys will automatically process the data files, the range of years with available Demeter outputs will be compared with the simulation years of GCAM and only the years with available Demeter outputs are downscaled by crop scales.
+   Tethys will automatically process the data files, the range of years with available Demeter outputs will be compared with the simulation years of GCAM and only the years with available Demeter outputs are downscaled by crop types.
