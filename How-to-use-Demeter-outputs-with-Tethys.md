@@ -26,4 +26,15 @@ To perform this function in Tethys, two steps required:
  * _UseDemeter = 1  # Default is 0, if use data of irrigated area for each type of crop from Demeter, = 1_
  * _DemeterOutputFolder = ./Demeter_Tethys/test_run_ssp1-rcp6p0  # Folder contains Demeter outputs in the fraction of a 0.5 degree grid cell_
    
-   Tethys will automatically process the data files, the range of years with available Demeter outputs will be compared with the simulation years of GCAM and only the years with available Demeter outputs are downscaled by crop types.
+   Tethys will automatically process the data files, the range of years with available Demeter outputs will be compared with the simulation years of GCAM and only the years with available Demeter outputs are downscaled by crop types. For example the available years for Demeter outputs are 2010-2100 by every 5 years. The GCAM years defined in configuration file (e.g. config.ini) is: _GCAM_Years  = 2005,2010,2015,2020_ Tethys will start from 2010 that with available Demeter data rather than 2005.
+* 13 additional output files will be created for spatially downscaled irrigation water withdrawls by crop types.
+
+3. Temporal downscaling using Demeter outputs
+* Temporal downscaling will be performed after spatial downscaling to irrigation water withdrawals. The spatially downscaled results will be downscaled into monthly values and then divided according to annually fraction of each crop type at each cell.
+* 13 additional output files will be created for temporally downscaled irrigation water withdrawls by crop types.
+* Temporal downscaling is performed according to the monthly profiles from other models (Please refer to [Huang et al., 2017](http://pure.iiasa.ac.at/id/eprint/14903/)). The current available profile data sets is 1971-2010. For future years beyond 2010, the following criteria are used for different sections:
+     * Irrigation: 40 years averaged monthly profile
+     * Domestic and Electricity: monthly profile of year 2010
+     * Other sections: uniformly distributed monthly profile
+
+
