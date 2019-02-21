@@ -25,9 +25,9 @@ To perform this function in Tethys, two steps required:
 2. Add two settings in [Project] section in the configuration file e.g. [config.ini](https://github.com/JGCRI/tethys/blob/Update_For_Demeter/example/config.ini)
  * _UseDemeter = 1  # Default is 0, if use data of irrigated area for each type of crop from Demeter, = 1_
  * _DemeterOutputFolder = ./Demeter_Tethys/test_run_ssp1-rcp6p0  # Folder contains Demeter outputs in the fraction of a 0.5 degree grid cell_
-   
-   Tethys will automatically process the data files, the range of years with available Demeter outputs will be compared with the simulation years of GCAM and only the years with available Demeter outputs are downscaled by crop types. For example the available years for Demeter outputs are 2010-2100 by every 5 years. The GCAM years defined in configuration file (e.g. config.ini) is: _GCAM_Years  = 2005,2010,2015,2020_ Tethys will start from 2010 that with available Demeter data rather than 2005.
-* 13 additional output files will be created for spatially downscaled irrigation water withdrawls by crop types.
+ * 13 additional output files will be created for spatially downscaled irrigation water withdrawls by crop types.
+
+   Tethys will automatically process the data files, the range of years with available Demeter outputs will be compared with the simulation years of GCAM and only the years with available Demeter outputs are downscaled by crop types. For example the available years for Demeter outputs are 2010-2100 by every 5 years. The GCAM years defined in configuration file (e.g. config.ini) is: _GCAM_Years  = 2005,2010,2015,2020_ Tethys will start from 2010 that with available Demeter data rather than 2005. It is suggested to use the start year of Demeter outputs as the start year of _GCAM_Years_.
 
 3. Temporal downscaling using Demeter outputs
 * Temporal downscaling will be performed after spatial downscaling to irrigation water withdrawals. The spatially downscaled results will be downscaled into monthly values and then divided according to annually fraction of each crop type at each cell.
